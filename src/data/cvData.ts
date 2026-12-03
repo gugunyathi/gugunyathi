@@ -62,10 +62,31 @@ export interface SanbaLayer {
 export interface GrantItem {
   id: string;
   institution: string;
+  category: string;
   amount: string;
   entity: string;
   mandate: string;
   proof: string;
+  logoUrl: string;
+  logoBg: 'light' | 'lime';
+}
+
+export type AchievementCategory = 'all' | 'pilot' | 'award' | 'conference';
+
+export interface AchievementItem {
+  id: string;
+  category: Exclude<AchievementCategory, 'all'>;
+  year: string;
+  typeLabel: string;
+  title: string;
+  summary: string;
+}
+
+export interface ConferenceMediaItem {
+  id: string;
+  title: string;
+  caption: string;
+  imageUrl: string;
 }
 
 export interface TechStackCategory {
@@ -81,10 +102,10 @@ export const PROFILE_META = {
   regionScope: 'South Africa · SADC · United Arab Emirates',
   headline: 'Global Enterprise Technologist & Forward-Deployed Engineer',
   leadSummary:
-    'Serial entrepreneur and institutional advisor with nearly three decades of cross-sector execution across South Africa, the SADC region, and the United Arab Emirates—synthesizing industrial production, B2B media commercialization, sovereign government policy advisory, and frontier AI and Distributed Ledger architecture.',
+    'Serial entrepreneur and institutional advisor with nearly three decades of cross-sector execution across South Africa, the SADC region, and the United Arab Emirates, synthesizing industrial production, B2B media commercialization, sovereign government policy advisory, and frontier AI and Distributed Ledger architecture.',
   extendedBio:
     "Notably advised South Africa's National Government on public health blockchain frameworks, directly catalyzing the establishment of the state-funded South African National Blockchain Alliance (SANBA). His strategic mandate bridges complex institutional requirements with accessible digital infrastructure, unlocking decentralized health data financing, automating municipal service delivery, and pioneering agentic commerce protocols across emerging markets.",
-  portraitUrl: '/assets/aistudio/image__9_.jpg_ea01a9ea.jpg',
+  portraitUrl: '/src/assets/images/gugu_nyathi_portrait_retouched_1796290238946.jpg',
   cvPdfUrl: '/assets/aistudio/Gugu_Nyathi_CV_Nov_2026_6ea2b0a5.pdf',
   cvFilename: 'Gugu_Nyathi_CV_Nov_2026.pdf',
   emails: [
@@ -140,7 +161,7 @@ export const HERO_KPI_METRICS = [
   },
   {
     value: '~$100K',
-    label: 'Non-Dilutive Grants',
+    label: 'Open Source Software Grants',
     context: 'Consensys & Worldcoin Foundation',
   },
   {
@@ -582,19 +603,92 @@ export const BASE_DEVREL_HIGHLIGHTS = [
 export const GRANTS: GrantItem[] = [
   {
     id: 'grant-worldcoin',
-    institution: 'Worldcoin Foundation (Wave 0 Winner)',
+    institution: 'Worldcoin Foundation Community Grant (Wave 0 · 2024)',
+    category: 'Open Source Software Grant',
     amount: '~$75,000',
-    entity: 'Ribbon Protocol',
-    mandate: 'Identity verification primitives and health data tokenization on World Chain.',
+    entity: 'Ribbon Protocol (1 of 28 Global Recipients)',
+    mandate:
+      'Selected as one of 28 global recipients in the inaugural Worldcoin Foundation Grant Program to build a model combining Universal Basic Income (UBI) with universal health coverage by integrating World ID with personalized health and socioeconomic incentives.',
     proof: 'Official Worldcoin Grant Archive',
+    logoUrl: '/assets/aistudio/image_31e47b34.png',
+    logoBg: 'light',
   },
   {
     id: 'grant-consensys',
     institution: 'Consensys Grants (Wave 2 Winner)',
+    category: 'Social Impact',
     amount: '$25,000',
-    entity: 'Ribbon Blockchain',
-    mandate: 'Ethereum social impact infrastructure and public health data tooling.',
+    entity: 'Ribbon Blockchain: Public Health Incentives App',
+    mandate:
+      'Using tokenized incentives to encourage healthier lifestyle changes and reduce the burden on the public healthcare system.',
     proof: 'Official Consensys Grant Archive',
+    logoUrl: '/assets/aistudio/image_c905f808.png',
+    logoBg: 'lime',
+  },
+];
+
+export const ACHIEVEMENTS: AchievementItem[] = [
+  {
+    id: 'ach-ndoh-pilot',
+    category: 'pilot',
+    year: 'Institutional Pilot',
+    typeLabel: 'Government Backing',
+    title: 'South African National Department of Health Support',
+    summary:
+      "Received institutional backing and endorsement from South Africa's National Department of Health to pilot community healthcare worker (CHW) and patient adherence tracking mechanisms within local public clinics.",
+  },
+  {
+    id: 'ach-bac-2023',
+    category: 'conference',
+    year: '2023',
+    typeLabel: 'Conference Panel · Johannesburg',
+    title: 'Blockchain Africa Conference 2023',
+    summary:
+      'Panelist on "Opportunities and Challenges of Blockchain in Healthcare" alongside Moderator Dr. Caroline Maslo (Netcare), John Kamara (Adanian Labs / Afyarekod), Sunath Kolazhi (Settlemint), and Dr. Ntuthuko Bhengu (Alchemy Health Technologies).',
+  },
+  {
+    id: 'ach-afcfta-2021',
+    category: 'award',
+    year: '2021',
+    typeLabel: 'Top 20 Impact Initiative',
+    title: 'AfCFTA Caravan Prize Semi-Finalist & Top 20 Impact Initiative',
+    summary:
+      'Recognized as one of the top 20 initiatives expected to generate significant socioeconomic impact for the "next billion people" within the African Continental Free Trade Area (AfCFTA).',
+  },
+  {
+    id: 'ach-b4h-2021',
+    category: 'award',
+    year: '2021',
+    typeLabel: 'LABITCONF Winner',
+    title: 'Blockchain for Humanity (B4H) Dreamer Award',
+    summary:
+      'Won the early-stage social impact category at LABITCONF for using decentralized behavioral incentives to improve healthcare delivery.',
+  },
+  {
+    id: 'ach-epiafric-2018',
+    category: 'award',
+    year: '2018',
+    typeLabel: '2nd Place Winner',
+    title: 'EpiAFRIC #HealthMeetsTechSA Hackathon',
+    summary:
+      'Placed second overall in the Johannesburg health-tech competition that originally launched the project.',
+  },
+];
+
+export const CONFERENCE_MEDIA: ConferenceMediaItem[] = [
+  {
+    id: 'bac-stage',
+    title: 'Blockchain Africa Conference 2023 · Stage Address',
+    caption:
+      'Gugu Nyathi speaking onstage at Blockchain Africa Conference 2023, Johannesburg (16–17 March 2023).',
+    imageUrl: '/assets/aistudio/image_1a7c1d3e.png',
+  },
+  {
+    id: 'bac-panel',
+    title: 'Panel: Opportunities & Challenges of Blockchain in Healthcare',
+    caption:
+      'Official speaker lineup featuring Dr. Caroline Maslo, John Kamara, Sunath Kolazhi, Dr. Ntuthuko Bhengu, and Gugu Newman Nyathi.',
+    imageUrl: '/assets/aistudio/image_5f0f1a55.png',
   },
 ];
 
@@ -662,4 +756,4 @@ export const TECH_STACK: TechStackCategory[] = [
 ];
 
 export const STRATEGIC_VISION =
-  "Nyathi's long-term strategic focus centers on unifying Southern Africa's fragmented fintech, trade logistics, and municipal communication channels through scalable AI infrastructure and institutional asset tokenization. By combining deep macroeconomic regulatory experience from SANBA with real-world forward-deployed engineering, Nyathi continues to connect cross-border commerce pathways—linking institutional liquidity platforms in South Africa with emerging capital markets across Botswana, Zimbabwe, and the wider SADC region.";
+  "Nyathi's long-term strategic focus centers on unifying Southern Africa's fragmented fintech, trade logistics, and municipal communication channels through scalable AI infrastructure and institutional asset tokenization. By combining deep macroeconomic regulatory experience from SANBA with real-world forward-deployed engineering, Nyathi continues to connect cross-border commerce pathways, linking institutional liquidity platforms in South Africa with emerging capital markets across Botswana, Zimbabwe, and the wider SADC region.";

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowDownRight, Mail, Printer } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Printer } from 'lucide-react';
 import { HERO_KPI_METRICS, PROFILE_META } from '../data/cvData';
 import { DownloadCvButton } from './DownloadCvButton';
 
@@ -9,124 +9,128 @@ export function HeroSection() {
   return (
     <section
       id="top"
-      className="pt-8 pb-12 sm:pt-12 sm:pb-16 lg:pt-16 lg:pb-20 border-b border-[#E5E0D8]"
+      className="bg-[#08090b] text-[#f4f1ea] pt-10 pb-14 sm:pt-14 sm:pb-20 lg:pt-20 lg:pb-24 border-b border-white/10"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* 2-Column Editorial Hero Split */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-          {/* Left Typographic Column */}
-          <div className="lg:col-span-7 flex flex-col justify-between gap-6">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10">
+        {/* Editorial Hero Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-8 lg:gap-12 items-center">
+          {/* Left Typographic Monument */}
+          <div className="md:col-span-7 flex flex-col justify-between gap-7">
             <div className="space-y-5">
-              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm font-medium text-[#57534E]">
-                <span>{PROFILE_META.fullName}</span>
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-medium tracking-[0.22em] uppercase text-[#b8a58a]">
+                <span>00 · Executive Curriculum Vitae</span>
                 <span aria-hidden="true">·</span>
                 <span>{PROFILE_META.location}</span>
-                <span aria-hidden="true">·</span>
-                <span>SADC &amp; UAE</span>
               </div>
 
-              <h1 className="font-serif text-3xl sm:text-4xl lg:text-[3.15rem] font-semibold tracking-tight text-[#141413] leading-[1.12]">
-                {PROFILE_META.headline}
+              <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-[5rem] font-normal tracking-tight text-[#f4f1ea] leading-[0.92] uppercase whitespace-nowrap">
+                GUGU NYATHI
               </h1>
 
-              <p className="text-base sm:text-lg text-[#292524] leading-relaxed max-w-2xl">
-                {PROFILE_META.leadSummary}
+              <p className="text-[11px] sm:text-xs font-medium tracking-[0.22em] uppercase text-[#b8a58a] max-w-xl leading-relaxed">
+                Enterprise Technologist · Forward-Deployed Engineer · Institutional Advisor
               </p>
 
-              <p className="text-sm sm:text-base text-[#57534E] leading-relaxed max-w-2xl">
-                {PROFILE_META.extendedBio}
+              <p className="text-sm sm:text-base lg:text-lg text-[#d6d3cd] leading-[1.75] max-w-xl font-light">
+                {PROFILE_META.leadSummary}
               </p>
             </div>
 
-            {/* Action Cluster */}
-            <div className="pt-2 flex flex-wrap items-center gap-3">
+            {/* Action Row */}
+            <div className="flex flex-wrap items-center gap-3 pt-1">
               <a
-                href="#deployments"
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-medium bg-[#1B365D] text-[#FAF9F6] rounded-lg hover:bg-[#132744] transition-colors duration-150 whitespace-nowrap shrink-0 min-h-[44px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B365D]"
+                href="#competencies"
+                className="inline-flex items-center justify-center gap-2.5 px-5 py-3 min-h-[44px] text-xs font-medium tracking-[0.16em] uppercase bg-[#f4f1ea] text-[#08090b] hover:bg-[#b8a58a] transition-colors duration-200 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b8a58a]"
               >
-                <span>Explore Deployments</span>
-                <ArrowDownRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>Explore Work</span>
+                <ArrowDown className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               </a>
 
               <DownloadCvButton
-                label="PDF Resume"
-                className="inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium bg-[#FFFFFF] text-[#141413] border border-[#D6D0C4] rounded-lg hover:bg-[#F2EFE9] transition-colors duration-150 whitespace-nowrap shrink-0 min-h-[44px] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B365D]"
+                label="Download PDF CV"
+                iconSize="w-3.5 h-3.5"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] text-xs font-medium tracking-[0.16em] uppercase text-[#f4f1ea] border border-white/30 hover:border-[#b8a58a] hover:text-[#b8a58a] transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b8a58a]"
               />
 
               <a
                 href="#contact"
-                className="inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium text-[#1B365D] hover:text-[#141413] hover:bg-[#F2EFE9] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 min-h-[44px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B365D]"
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-3 min-h-[44px] text-xs font-medium tracking-[0.16em] uppercase text-[#a7adb6] hover:text-[#f4f1ea] transition-colors duration-200 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b8a58a]"
               >
-                <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>Contact</span>
+                <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               </a>
 
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="no-print hidden sm:inline-flex items-center justify-center gap-2 px-3 py-3 text-sm font-medium text-[#57534E] hover:text-[#141413] hover:bg-[#F2EFE9] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 min-h-[44px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B365D]"
+                className="no-print hidden sm:inline-flex items-center justify-center gap-1.5 px-3 py-3 min-h-[44px] text-xs font-medium tracking-[0.16em] uppercase text-[#a7adb6] hover:text-[#f4f1ea] transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b8a58a]"
               >
-                <Printer className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>Print View</span>
+                <Printer className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>Print</span>
               </button>
             </div>
           </div>
 
-          {/* Right Portrait Column */}
-          <div className="lg:col-span-5 flex flex-col">
-            <figure className="flex-1 flex flex-col bg-[#F2EFE9] border border-[#E5E0D8] rounded-2xl overflow-hidden">
-              <div className="relative flex-1 min-h-[340px] sm:min-h-[420px] lg:min-h-0 bg-[#F2EFE9]">
+          {/* Right Color Editorial Portrait */}
+          <div className="md:col-span-5">
+            <figure className="relative bg-[#101112] border border-white/15 overflow-hidden">
+              <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#101112]">
                 {!imgError ? (
                   <img
                     src={PROFILE_META.portraitUrl}
-                    alt="Executive studio portrait of Gugulethu (Gugu) Nyathi"
+                    alt="Full-color executive studio portrait of Gugulethu (Gugu) Nyathi"
                     referrerPolicy="no-referrer"
                     onError={() => setImgError(true)}
-                    className="w-full h-full lg:absolute lg:inset-0 object-cover object-top"
+                    className="w-full h-full object-cover object-top"
                   />
                 ) : (
-                  <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-gradient-to-br from-[#F2EFE9] to-[#E5E0D8]">
-                    <span className="font-serif text-4xl font-semibold text-[#1B365D]">
-                      GN
-                    </span>
-                    <span className="mt-2 text-sm text-[#57534E]">
+                  <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-[#101112]">
+                    <span className="font-serif text-5xl text-[#b8a58a]">GN</span>
+                    <span className="mt-2 text-xs tracking-[0.2em] uppercase text-[#a7adb6]">
                       {PROFILE_META.fullName}
                     </span>
                   </div>
                 )}
+                {/* Subtle measured bottom vignette for editorial caption contrast */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#08090b] via-[#08090b]/55 to-transparent"
+                />
+                <figcaption className="absolute inset-x-0 bottom-0 px-5 py-4 flex items-center justify-between gap-4 text-[11px] tracking-[0.18em] uppercase text-[#f4f1ea]">
+                  <span className="font-serif italic normal-case tracking-normal text-sm text-[#f4f1ea]">
+                    {PROFILE_META.fullName}
+                  </span>
+                  <span className="text-[#b8a58a] tabular-nums">
+                    Johannesburg · SADC
+                  </span>
+                </figcaption>
               </div>
-              <figcaption className="px-5 py-3.5 bg-[#FFFFFF] border-t border-[#E5E0D8] flex items-center justify-between gap-4 text-xs text-[#57534E]">
-                <span className="font-medium text-[#141413]">
-                  {PROFILE_META.fullName}
-                </span>
-                <span className="tabular-nums">Executive Monograph · Nov 2026</span>
-              </figcaption>
             </figure>
           </div>
         </div>
 
-        {/* Full-Width 4-Column Key Impact Strip */}
-        <div className="mt-10 lg:mt-12 grid grid-cols-2 lg:grid-cols-4 border border-[#E5E0D8] rounded-xl bg-[#FFFFFF] overflow-hidden">
+        {/* Full-Width 4-Column Editorial Metric Strip */}
+        <div className="mt-12 lg:mt-16 grid grid-cols-2 lg:grid-cols-4 border border-white/15 bg-[#101112]">
           {HERO_KPI_METRICS.map((kpi, idx) => (
             <div
               key={kpi.label}
               className={`p-5 sm:p-6 ${
-                idx >= 2 ? 'border-t border-[#E5E0D8] lg:border-t-0' : ''
+                idx >= 2 ? 'border-t border-white/15 lg:border-t-0' : ''
               } ${
                 idx % 2 === 1
-                  ? 'border-l border-[#E5E0D8]'
+                  ? 'border-l border-white/15'
                   : idx > 0
-                    ? 'lg:border-l lg:border-[#E5E0D8]'
+                    ? 'lg:border-l lg:border-white/15'
                     : ''
               }`}
             >
-              <div className="font-serif text-2xl sm:text-3xl font-semibold text-[#1B365D] tabular-nums tracking-tight">
+              <div className="font-serif text-2xl sm:text-3xl text-[#b8a58a] tabular-nums tracking-tight">
                 {kpi.value}
               </div>
-              <div className="mt-1.5 text-sm font-semibold text-[#141413]">
+              <div className="mt-1.5 text-xs font-medium tracking-[0.12em] uppercase text-[#f4f1ea]">
                 {kpi.label}
               </div>
-              <div className="mt-0.5 text-xs text-[#57534E] leading-snug">
+              <div className="mt-1 text-xs text-[#a7adb6] leading-snug">
                 {kpi.context}
               </div>
             </div>

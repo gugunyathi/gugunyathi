@@ -10,7 +10,7 @@ import { downloadCvPdf } from './utils/downloadCv';
 
 export default function App() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF9F6] text-[#141413]">
+    <div className="min-h-screen flex flex-col bg-[#08090b] text-[#f4f1ea]">
       <TopNav />
 
       <main className="flex-1">
@@ -22,14 +22,14 @@ export default function App() {
         <StackAndContactSection />
       </main>
 
-      <footer className="border-t border-[#E5E0D8] bg-[#FAF9F6] py-8">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#57534E]">
+      <footer className="border-t border-white/15 bg-[#08090b] py-8 text-[#a7adb6]">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[11px] tracking-[0.18em] uppercase">
           <div>
             {PROFILE_META.fullName} · {PROFILE_META.location}
           </div>
           <div className="flex items-center gap-4">
-            <a href="#top" className="hover:text-[#141413] transition-colors">
-              Back to Top
+            <a href="#top" className="hover:text-[#f4f1ea] transition-colors">
+              Return to Top
             </a>
             <span aria-hidden="true">·</span>
             <button
@@ -37,7 +37,7 @@ export default function App() {
               onClick={() => {
                 void downloadCvPdf();
               }}
-              className="hover:text-[#141413] transition-colors cursor-pointer"
+              className="hover:text-[#b8a58a] transition-colors uppercase cursor-pointer"
             >
               Download PDF CV
             </button>
